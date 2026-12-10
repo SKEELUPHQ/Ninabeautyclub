@@ -185,14 +185,13 @@ export default function Home() {
           <div className="px-8 py-16 md:px-16">
             <Reveal from="left">
               <h2 className="text-4xl !text-white">Locatie</h2>
-              <address className="mt-5 not-italic">
+              <address className="mt-5 not-italic leading-snug">
                 {site.address.street}
                 <br />
                 {site.address.postalCode}
                 <br />
                 {site.address.city}
-              </address>
-              <p className="mt-4">
+                <br />
                 <a className="hover:underline" href={site.phone.href}>
                   {site.phone.label}
                 </a>
@@ -200,12 +199,12 @@ export default function Home() {
                 <a className="hover:underline" href={`mailto:${site.email}`}>
                   {site.email}
                 </a>
-              </p>
-              <p className="mt-5">
+              </address>
+              <p className="mt-8 text-white">
                 Er is ruim voldoende gratis parkeergelegenheid, denk je echter wel aan de blauwe kaart, mocht je deze niet hebben, dan ligt er een
                 bruikleen kaart bij ons voor u klaar!
               </p>
-              <p className="mt-4">
+              <p className="mt-4 text-white">
                 Vanwege de centrale ligging van NINA BEAUTYCLUB is de salon ook goed te bereiken via openbaar vervoer. Het station is 11 minuten
                 lopen, verder zijn er verschillende bushaltes op kortere loopafstand binnen bereik.
               </p>
