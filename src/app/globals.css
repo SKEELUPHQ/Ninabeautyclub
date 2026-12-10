@@ -92,3 +92,24 @@ details.menu > summary {
 details.menu > summary::-webkit-details-marker {
   display: none;
 }
+
+/* Infovenster: zacht openen, alleen als de bezoeker geen verminderde beweging wil. */
+@media (prefers-reduced-motion: no-preference) {
+  .info-dialog[open] {
+    animation: info-in 0.35s ease-out;
+  }
+  .info-dialog[open]::backdrop {
+    animation: info-fade 0.35s ease-out;
+  }
+}
+@keyframes info-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes info-fade {
+  from {
+    opacity: 0;
+  }
+}

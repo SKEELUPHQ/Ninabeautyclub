@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
 import { BookingModal } from "@/components/BookingModal";
+import { InfoModal } from "@/components/InfoModal";
 import { CookieBanner } from "@/components/Consent";
 import { hours, site } from "@/data/site";
 
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileBar />
         <BookingModal />
+        <InfoModal />
         <CookieBanner />
         <script
           type="application/ld+json"
