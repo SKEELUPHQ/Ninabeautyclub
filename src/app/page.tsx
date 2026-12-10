@@ -6,6 +6,7 @@ import { Photo, hasImage } from "@/components/Photo";
 import { categories, tileOrder } from "@/data/prices";
 import { site } from "@/data/site";
 import { team } from "@/data/team";
+import { LocationMap } from "@/components/LocationMap";
 import { Reveal } from "@/components/Reveal";
 import { InfoTrigger } from "@/components/InfoTrigger";
 import { treatmentInfo } from "@/data/info";
@@ -158,8 +159,9 @@ export default function Home() {
 
       {/* Locatie en contact */}
       <section id="locatie" className="mx-auto max-w-5xl px-5 pb-24">
-        <div id="contact" className="bg-taupe-block px-8 py-16 text-ink md:px-16">
-          <div className="grid gap-12 md:grid-cols-2">
+        <div id="contact" className="bg-taupe-block text-ink">
+          <LocationMap />
+          <div className="grid gap-12 px-8 py-16 md:grid-cols-2 md:px-16">
             <div>
               <h2 className="text-4xl !text-white">Locatie</h2>
               <address className="mt-5 not-italic">
