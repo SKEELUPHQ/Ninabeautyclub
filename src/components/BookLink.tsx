@@ -1,3 +1,5 @@
+"use client";
+
 import { BOOKING_URL } from "@/data/site";
 
 type Props = {
@@ -16,10 +18,23 @@ const variants = {
   text: "text-taupe-deep underline underline-offset-4 decoration-taupe hover:text-ink px-1 py-1 text-sm",
 } as const;
 
-/** Elke boekknop op de site loopt hierdoorheen: één plek om de Salonized-link te wijzigen. */
+/**
+ * Elke boekknop op de site loopt hierdoorheen. Een gewone klik opent het boekvenster (BookingModal),
+ * een klik met Ctrl/Cmd of zonder JavaScript opent de Salonized-pagina in een nieuw tabblad.
+ */
 export function BookLink({ children = "Afspraak maken", variant = "solid", className = "" }: Props) {
   return (
-    <a href={BOOKING_URL} target="_blank" rel="noopener" className={`${base} ${variants[variant]} ${className}`}>
+    <a
+      href={BOOKING_URL}
+      target="_blank"
+      rel="noopener"
+      className={`${base} ${variants[variant]} ${className}`}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        window.dispatchEvent(new Event("open-booking"));
+      }}
+    >
       {children}
     </a>
   );

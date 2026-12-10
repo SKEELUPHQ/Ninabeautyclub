@@ -3,11 +3,13 @@
  * Pas hier aan, de hele site volgt.
  */
 
-// TODO: vervang door de echte Salonized-boeklink van Nina Beautyclub.
-// Tijdelijk verwijst deze naar de huidige site, zodat de knop vandaag al werkt.
-// Zet dit NIET zo live nadat het domein naar Vercel is verhuisd (dan verwijst hij naar zichzelf).
+/**
+ * Salonized-boekmodule van Nina Beautyclub (zelfde widget als op de huidige site).
+ * Opent op de site in een venster (zie BookingModal). Zonder JavaScript opent hij als losse pagina.
+ * Kleur #aa7942 en taal nl zitten in de link.
+ */
 export const BOOKING_URL =
-  process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://ninabeautyclub.nl/";
+  "https://widget.salonized.com/widget?color=%23aa7942&language=nl&company=zWfjfYLqXd3EbLkDSZcdP9N2&inline=true&standalone=true";
 
 export const site = {
   name: "Nina Beautyclub",
