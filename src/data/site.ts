@@ -45,3 +45,6 @@ export const hours: { day: string; short: string; open: [string, string] | null 
 
 /** Weergavevolgorde: maandag eerst. */
 export const hoursMondayFirst = [1, 2, 3, 4, 5, 6, 0].map((i) => ({ index: i, ...hours[i] }));
+
+/** Meta Pixel (Facebook/Instagram-advertenties). Publiek ID, ook zichtbaar in de broncode van de oude site. Laadt pas na toestemming. */
+export const META_PIXEL_ID = "1051340193877541";

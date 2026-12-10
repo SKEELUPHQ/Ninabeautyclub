@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { voorwaarden, voorwaardenIntro } from "@/data/voorwaarden";
 
 export const metadata: Metadata = {
   title: "Algemene voorwaarden",
@@ -6,23 +7,31 @@ export const metadata: Metadata = {
   alternates: { canonical: "/algemene-voorwaarden/" },
 };
 
-/*
-  TODO (blokkerend voor livegang): de volledige tekst van de algemene voorwaarden letterlijk
-  overnemen uit de WordPress-export (Gereedschap > Exporteren) of kopiëren van de huidige pagina.
-  Juridische tekst wordt niet herschreven. Laat Nina artikel 8 (beëindiging) controleren: die lijkt
-  onvolledig. De nummering in artikel 12 is niet overal consistent.
-*/
+// Letterlijke tekst, zie src/data/voorwaarden.ts. Inspringing volgt het teken waarmee een regel begint.
+function indent(line: string) {
+  if (/^[ivx]+\.\s/.test(line)) return "pl-12";
+  if (/^[a-z]\.\s/.test(line)) return "pl-6";
+  if (line.startsWith("–")) return "pl-4";
+  return "";
+}
+
 export default function AlgemeneVoorwaarden() {
   return (
     <div className="mx-auto max-w-3xl px-5 pb-28 pt-32 md:pt-40">
       <h1 className="text-5xl font-semibold sm:text-6xl">Algemene voorwaarden</h1>
-      <p className="mt-6 text-lg">
-        Nina Beautyclub, KvK 65237013, vertegenwoordigd door Nina Jonker.
-      </p>
-      <p className="mt-4 bg-stone p-5">
-        De volledige tekst volgt in de definitieve versie van deze site. Tot die tijd staat hij op de
-        huidige website van Nina Beautyclub.
-      </p>
+      <p className="mt-6 text-lg">{voorwaardenIntro}</p>
+      {voorwaarden.map((s) => (
+        <section key={s.title} className="mt-10">
+          <h2 className="text-2xl font-semibold">{s.title}</h2>
+          <div className="mt-3 space-y-2">
+            {s.lines.map((l, i) => (
+              <p key={i} className={indent(l)}>
+                {l}
+              </p>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

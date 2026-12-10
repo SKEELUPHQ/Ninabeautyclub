@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/Consent";
 import { HoursTable } from "./HoursTable";
 import { site } from "@/data/site";
 
@@ -68,9 +69,12 @@ export function Footer() {
           </a>
           .
         </p>
-        <Link className="underline hover:no-underline" href="/algemene-voorwaarden/">
-          Algemene voorwaarden
-        </Link>
+        <p className="flex gap-4">
+          <Link className="underline hover:no-underline" href="/algemene-voorwaarden/">
+            Algemene voorwaarden
+          </Link>
+          <CookieSettingsButton className="underline hover:no-underline" />
+        </p>
       </div>
     </footer>
   );
