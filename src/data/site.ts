@@ -27,7 +27,7 @@ export const site = {
     instagram: "https://www.instagram.com/ninabeautyclub_",
     tiktok: "https://www.tiktok.com/@ninabeautyclub_",
     // TODO: Facebook-url bevestigen
-    facebook: "https://www.facebook.com/",
+    facebook: "https://www.facebook.com/share/8QznxDDH7vDYHxXV/",
   },
   kvk: "65237013",
 } as const;

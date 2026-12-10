@@ -34,7 +34,7 @@ function PhoneIcon() {
 
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[#7f7564]/90 text-white backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 bg-[#a09785]/75 text-white backdrop-blur-sm">
       {/* Desktop: logo in het midden, menu links en rechts */}
       <div className="mx-auto hidden h-24 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-10 px-5 md:grid">
         <nav aria-label="Hoofdmenu" className="flex justify-end gap-7">
@@ -71,7 +71,7 @@ export function Header() {
                 <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
               </svg>
             </summary>
-            <nav aria-label="Hoofdmenu mobiel" className="absolute inset-x-0 top-16 flex flex-col bg-[#7f7564] px-6 py-4 shadow-lg">
+            <nav aria-label="Hoofdmenu mobiel" className="absolute inset-x-0 top-16 flex flex-col bg-[#a09785] px-6 py-4 shadow-lg">
               {[...left, ...right].map((i) => (
                 <Link key={i.href} href={i.href} className="border-b border-white/20 py-3 text-lg last:border-0">
                   {i.label}

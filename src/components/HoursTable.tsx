@@ -22,7 +22,7 @@ export function HoursTable({ className = "" }: { className?: string }) {
       <caption className="sr-only">Openingstijden</caption>
       <tbody>
         {hoursMondayFirst.map((d) => (
-          <tr key={d.index} className={`transition-colors duration-200 hover:bg-white/10 ${today === d.index ? "[&>*]:font-normal" : ""}`}>
+          <tr key={d.index} className={`transition-colors duration-200 hover:bg-white/60 ${today === d.index ? "[&>*]:font-normal" : ""}`}>
             <th scope="row" className="py-1 pr-4 font-light capitalize">
               {d.day.toLowerCase()}
               {today === d.index && <span className="ml-2 text-sm">· vandaag</span>}
