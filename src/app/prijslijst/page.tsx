@@ -1,53 +1,101 @@
 import type { Metadata } from "next";
 import { BookLink } from "@/components/BookLink";
-import { PriceRows } from "@/components/PriceRows";
-import { categories } from "@/data/prices";
+import { categories, type PriceItem } from "@/data/prices";
 
 export const metadata: Metadata = {
   title: "Prijslijst",
   description:
-    "Alle prijzen van Nina Beautyclub in Wijchen: haar, wimpers, wenkbrauwen, nagels, facials, waxen en Japanese Head Spa.",
+    "Alle prijzen van Nina Beautyclub in Wijchen: facials, Japanese head spa, kriebelmassage, wenkbrauwen, wimpers, wimperextensions, waxen en nagels.",
   alternates: { canonical: "/prijslijst/" },
 };
 
+function Item({ item }: { item: PriceItem }) {
+  return (
+    <li className="border-b border-taupe/30 py-6 last:border-0">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+        <div className="min-w-0 flex-1">
+          <h3 className="font-display text-xl text-taupe-deep">{item.name}</h3>
+          {item.prices.length > 1 || item.prices[0]?.label ? (
+            <ul className="mt-1">
+              {item.prices.map((p) => (
+                <li key={p.label ?? p.price} className="tabular-nums">
+                  {p.label && <span>{p.label} </span>}
+                  <b>{p.price}</b>
+                  {p.duo && <span> | DUO {p.duo}</span>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 tabular-nums">
+              <b>{item.prices[0].price}</b>
+              {item.prices[0].duo && <span> | DUO {item.prices[0].duo}</span>}
+            </p>
+          )}
+          {item.note && (
+            <ul className="mt-1 text-sm">
+              {item.note.map((n) => (
+                <li key={n} className="tabular-nums">
+                  {n}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <BookLink variant="text">Boek</BookLink>
+      </div>
+      {item.desc && (
+        <div className="mt-3 max-w-3xl space-y-2">
+          {item.desc.map((d) => (
+            <p key={d.slice(0, 40)}>{d}</p>
+          ))}
+        </div>
+      )}
+    </li>
+  );
+}
+
 export default function Prijslijst() {
   return (
-    <div className="mx-auto max-w-4xl px-5 pb-24 pt-12 sm:pt-16">
-      <h1 className="text-5xl font-semibold sm:text-6xl">Prijslijst</h1>
-      <p className="mt-5 max-w-2xl text-lg">
-        Alle prijzen van Nina Beautyclub in Wijchen, per behandeling. Een tijd kies je bij het boeken.
-        Staat er &ldquo;vanaf&rdquo; bij, dan hangt de prijs af van je haar of wat je wilt.
-      </p>
+    <div className="mx-auto max-w-4xl px-5 pb-28 pt-32 md:pt-40">
+      <h1 className="text-4xl sm:text-5xl">Prijslijst Nina Beautyclub</h1>
+      <p className="mt-4">Kies een behandeling en boek direct online. Een tijd kies je bij het boeken.</p>
 
       <nav aria-label="Snel naar" className="mt-8 flex flex-wrap gap-2">
         {categories.map((c) => (
-          <a
-            key={c.id}
-            href={`#${c.id}`}
-            className="rounded-full border border-ink/20 px-4 py-1.5 text-sm font-semibold hover:bg-ink hover:text-paper"
-          >
+          <a key={c.id} href={`#${c.id}`} className="border border-taupe px-4 py-1.5 text-sm text-taupe-deep transition-colors hover:bg-taupe-deep hover:text-white">
             {c.title}
           </a>
         ))}
       </nav>
 
-      <div className="mt-12 space-y-14">
+      <div className="mt-14 space-y-16">
         {categories.map((cat) => (
           <section key={cat.id} id={cat.id} aria-labelledby={`${cat.id}-h`}>
-            <h2 id={`${cat.id}-h`} className="text-3xl font-semibold">
+            <h2 id={`${cat.id}-h`} className="text-3xl sm:text-4xl">
               {cat.title}
             </h2>
-            {cat.intro && <p className="mt-2 max-w-2xl text-muted">{cat.intro}</p>}
-            <div className="mt-3 rounded-3xl bg-paper px-5 sm:px-7">
-              <PriceRows items={cat.items} />
-            </div>
+            {cat.intro && (
+              <div className="mt-3 max-w-3xl space-y-2">
+                {cat.intro.map((p) => (
+                  <p key={p.slice(0, 40)}>{p}</p>
+                ))}
+              </div>
+            )}
+            <ul className="mt-2">
+              {cat.items.map((item) => (
+                <Item key={item.name} item={item} />
+              ))}
+            </ul>
+            {cat.footnote && <p className="mt-2 text-sm">{cat.footnote}</p>}
           </section>
         ))}
       </div>
 
-      <div className="mt-16 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-ink p-8 text-paper">
-        <p className="font-display text-2xl font-semibold">Klaar om te kiezen?</p>
-        <BookLink>Afspraak maken</BookLink>
+      <div className="mt-20 bg-taupe-block px-8 py-12 text-center">
+        <p className="font-display text-3xl font-light text-white">Klaar om te kiezen?</p>
+        <div className="mt-6">
+          <BookLink variant="light">Afspraak maken</BookLink>
+        </div>
       </div>
     </div>
   );

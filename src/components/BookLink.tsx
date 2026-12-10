@@ -2,30 +2,24 @@ import { BOOKING_URL } from "@/data/site";
 
 type Props = {
   children?: React.ReactNode;
-  variant?: "gold" | "ink" | "outline-light" | "text";
+  variant?: "outline" | "solid" | "light" | "text";
   className?: string;
 };
 
-const base =
-  "inline-flex items-center justify-center gap-2 font-semibold transition-colors duration-200 whitespace-nowrap";
+const base = "inline-flex items-center justify-center font-normal transition-colors duration-200 whitespace-nowrap";
 
 const variants = {
-  gold: "bg-gold text-ink hover:bg-gold-soft rounded-full px-6 py-3",
-  ink: "bg-ink text-paper hover:bg-ink-2 rounded-full px-6 py-3",
-  "outline-light":
-    "border border-paper/40 text-paper hover:bg-paper/10 rounded-full px-6 py-3",
-  text: "text-gold-deep underline underline-offset-4 decoration-gold/50 hover:decoration-gold-deep px-1 py-1",
+  /** Witte rand op de taupe balk, zoals op de huidige site. */
+  outline: "border border-white text-white hover:bg-white hover:text-taupe-deep px-4 py-2",
+  solid: "bg-taupe-deep text-white hover:bg-ink px-7 py-3",
+  light: "bg-white text-taupe-deep hover:bg-stone px-5 py-2.5",
+  text: "text-taupe-deep underline underline-offset-4 decoration-taupe hover:text-ink px-1 py-1 text-sm",
 } as const;
 
 /** Elke boekknop op de site loopt hierdoorheen: één plek om de Salonized-link te wijzigen. */
-export function BookLink({ children = "Afspraak maken", variant = "gold", className = "" }: Props) {
+export function BookLink({ children = "Afspraak maken", variant = "solid", className = "" }: Props) {
   return (
-    <a
-      href={BOOKING_URL}
-      target="_blank"
-      rel="noopener"
-      className={`${base} ${variants[variant]} ${className}`}
-    >
+    <a href={BOOKING_URL} target="_blank" rel="noopener" className={`${base} ${variants[variant]} ${className}`}>
       {children}
     </a>
   );

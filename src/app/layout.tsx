@@ -8,11 +8,11 @@ import { hours, site } from "@/data/site";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Nina Beautyclub Wijchen | Haar, wimpers, nagels en head spa",
+    default: "Nina Beautyclub | Beauty en Wellness salon in Wijchen",
     template: "%s | Nina Beautyclub Wijchen",
   },
   description:
-    "Beautysalon in Wijchen voor haar, wimpers, wenkbrauwen, nagels, facials en Japanese Head Spa. Boek online. Gratis parkeren.",
+    "Beauty en wellness salon in Wijchen: Japanese head spa, wenkbrauwen, wimpers, nagels, waxen en kriebelmassage. Boek online. Gratis parkeren.",
   openGraph: {
     type: "website",
     locale: "nl_NL",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#26151b",
+  themeColor: "#7f7564",
 };
 
 const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -51,6 +51,12 @@ const jsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nl">
+      <head>
+        {/* Melodrama (kopjes) van Fontshare, zoals op de huidige site */}
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@300,400&display=swap" />
+      </head>
       <body>
         <Header />
         <main>{children}</main>

@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 */
 export default function AlgemeneVoorwaarden() {
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-24 pt-12 sm:pt-16">
+    <div className="mx-auto max-w-3xl px-5 pb-28 pt-32 md:pt-40">
       <h1 className="text-5xl font-semibold sm:text-6xl">Algemene voorwaarden</h1>
       <p className="mt-6 text-lg">
         Nina Beautyclub, KvK 65237013, vertegenwoordigd door Nina Jonker.
       </p>
-      <p className="mt-4 rounded-2xl bg-paper p-5">
+      <p className="mt-4 bg-stone p-5">
         De volledige tekst volgt in de definitieve versie van deze site. Tot die tijd staat hij op de
         huidige website van Nina Beautyclub.
       </p>

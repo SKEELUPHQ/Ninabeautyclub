@@ -1,74 +1,76 @@
 import Link from "next/link";
+import { HoursTable } from "./HoursTable";
 import { site } from "@/data/site";
+
+const diensten = ["Japanese head spa", "Wenkbrauwen", "Lash lift / verven", "Waxen", "Wimperextensions", "Nagels", "Kriebelmassage"];
 
 export function Footer() {
   return (
-    <footer className="bg-ink pb-28 pt-14 text-paper/80 md:pb-14">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-3">
+    <footer className="bg-taupe pb-28 pt-14 text-ink md:pb-12">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr_0.8fr]">
         <div>
-          <p className="font-display text-xl font-semibold text-paper">{site.name}</p>
+          <p className="font-display text-2xl font-light text-white">Nina Beautyclub</p>
           <address className="mt-3 not-italic">
             {site.address.street}
             <br />
-            {site.address.postalCode} {site.address.city}
+            {site.address.postalCode}
+            <br />
+            {site.address.city}
           </address>
+          <p className="mt-3">
+            <a className="hover:underline" href={site.phone.href}>
+              {site.phone.label}
+            </a>
+            <br />
+            <a className="hover:underline" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </p>
         </div>
         <div>
-          <p className="font-semibold text-paper">Contact</p>
-          <ul className="mt-3 space-y-1">
-            <li>
-              <a className="hover:text-gold-soft" href={site.phone.href}>
-                {site.phone.label}
-              </a>
-            </li>
-            <li>
-              <a className="hover:text-gold-soft" href={site.whatsapp.href}>
-                WhatsApp {site.whatsapp.label}
-              </a>
-            </li>
-            <li>
-              <a className="hover:text-gold-soft" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
-            </li>
+          <p className="font-display text-xl font-light text-white">Diensten</p>
+          <ul className="mt-3">
+            {diensten.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
           </ul>
         </div>
         <div>
-          <p className="font-semibold text-paper">Meer</p>
-          <ul className="mt-3 space-y-1">
+          <p className="font-display text-xl font-light text-white">Openingstijden</p>
+          <HoursTable className="mt-3" />
+        </div>
+        <div>
+          <p className="font-display text-xl font-light text-white">Volg ons op</p>
+          <ul className="mt-3">
             <li>
-              <Link className="hover:text-gold-soft" href="/prijslijst/">
-                Prijslijst
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-gold-soft" href="/algemene-voorwaarden/">
-                Algemene voorwaarden
-              </Link>
-            </li>
-            <li>
-              <a className="hover:text-gold-soft" href={site.social.instagram} rel="noopener">
+              <a className="hover:underline" href={site.social.instagram} rel="noopener">
                 Instagram
               </a>
             </li>
             <li>
-              <a className="hover:text-gold-soft" href={site.social.tiktok} rel="noopener">
+              <a className="hover:underline" href={site.social.tiktok} rel="noopener">
                 TikTok
+              </a>
+            </li>
+            <li>
+              <a className="hover:underline" href={site.whatsapp.href} rel="noopener">
+                WhatsApp
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-between gap-2 border-t border-paper/10 px-5 pt-6 text-sm text-paper/60">
+      <div className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-between gap-2 border-t border-ink/20 px-5 pt-6 text-sm">
         <p>
-          © {new Date().getFullYear()} {site.name} · KvK {site.kvk}
-        </p>
-        <p>
-          Webdesign, SEO en GEO door{" "}
-          <a className="underline hover:text-gold-soft" href="https://skeelup.com" rel="noopener">
+          Webdesign, SEO &amp; GEO by{" "}
+          <a className="underline hover:no-underline" href="https://skeelup.com" rel="noopener">
             SKEELUP
           </a>
+          .
         </p>
+        <Link className="underline hover:no-underline" href="/algemene-voorwaarden/">
+          Algemene voorwaarden
+        </Link>
       </div>
     </footer>
   );

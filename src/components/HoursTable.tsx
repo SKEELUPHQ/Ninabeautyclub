@@ -9,29 +9,25 @@ const subscribe = (cb: () => void) => {
 };
 
 const getToday = () => {
-  const wd = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "short" }).format(
-    new Date(),
-  );
+  const wd = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "short" }).format(new Date());
   return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(wd);
 };
 
 /** Openingstijden, met de dag van vandaag gemarkeerd (pas na het laden, zodat de statische HTML klopt). */
-export function HoursTable() {
+export function HoursTable({ className = "" }: { className?: string }) {
   const today = useSyncExternalStore(subscribe, getToday, () => null);
 
   return (
-    <table className="w-full text-left">
+    <table className={`w-full text-left ${className}`}>
       <caption className="sr-only">Openingstijden</caption>
-      <tbody className="divide-y divide-ink/10">
+      <tbody>
         {hoursMondayFirst.map((d) => (
-          <tr key={d.index} className={today === d.index ? "font-semibold" : ""}>
-            <th scope="row" className="py-2.5 pr-4 font-[inherit]">
-              {d.day}
-              {today === d.index && <span className="ml-2 text-sm font-normal text-gold-deep">vandaag</span>}
+          <tr key={d.index} className={today === d.index ? "[&>*]:font-normal" : ""}>
+            <th scope="row" className="py-1 pr-4 font-light capitalize">
+              {d.day.toLowerCase()}
+              {today === d.index && <span className="ml-2 text-sm">· vandaag</span>}
             </th>
-            <td className="py-2.5 text-right tabular-nums">
-              {d.open ? `${d.open[0]} – ${d.open[1]}` : "Gesloten"}
-            </td>
+            <td className="whitespace-nowrap py-1 text-right tabular-nums">{d.open ? `${d.open[0]} – ${d.open[1]}` : "gesloten"}</td>
           </tr>
         ))}
       </tbody>
