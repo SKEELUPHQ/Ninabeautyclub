@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Melodrama (kopjes) van Fontshare, zoals op de huidige site */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@300,400&display=swap" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@300,400,500,700&display=swap" />
       </head>
       <body>
         <Header />

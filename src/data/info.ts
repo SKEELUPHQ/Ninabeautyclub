@@ -7,6 +7,8 @@ export type Info = {
   id: string;
   title: string;
   subtitle?: string;
+  /** Teamlid: voornaam (vet) en functie zoals op de oude site, met het vette deel apart. */
+  person?: { name: string; bold: string; rest: string };
   image?: string;
   /** Voor een behandeling: tegel-id in prices.ts (link naar de prijslijst). */
   priceId?: string;
@@ -113,8 +115,8 @@ export const treatmentInfo: Info[] = [
 export const teamInfo: Info[] = [
   {
     id: "nina",
-    title: "Hoi, ik ben Nina",
-    subtitle: "Eigenaresse / Beauty stylist",
+    title: "Nina",
+    person: { name: "Nina", bold: "Eigenaresse / Beauty ", rest: "stylist" },
     image: "/images/team/nina.jpg",
     blocks: [
       p("De salon is voor mij een plek waar iedereen zich op hun gemak voelt en kan genieten van onze prachtige hoogwaardige behandelingen. We bieden een allround concept, waarbij we je van top tot teen kunnen mooi(er) maken en je een fantastische belevenis van ontspanning bieden. De afwisseling van alle behandelingen vind ik, maar ook mijn team, super fijn werken."),
@@ -124,8 +126,8 @@ export const teamInfo: Info[] = [
   },
   {
     id: "leila",
-    title: "Hoi, ik ben Leila",
-    subtitle: "Beauty specialist",
+    title: "Leila",
+    person: { name: "Leila", bold: "Beauty", rest: " specialist" },
     image: "/images/team/leila.jpg",
     blocks: [
       p("Als echte ‘brow-babe’ sta ik in de salon en ben ik gespecialiseerd in het shapen, waxen en tinten van de wenkbrauwen. Maar daarnaast sta ik ook klaar voor allerlei verschillende wimper- en wenkbrauw treatments of luxe Japanse Head Spa. Bij Nina Beautyclub voel ik me thuis, de samenwerking en zelfde visie met Nina zijn daar zeker een groot aandeel in. Samen zorgen wij ervoor dat onze klanten met een goed en ontspannen gevoel de salon verlaten en ik kijk er heel erg naar uit om dit fantastische werk voort te zetten!"),
@@ -135,8 +137,8 @@ export const teamInfo: Info[] = [
   },
   {
     id: "anne",
-    title: "Hoi, ik ben Anne",
-    subtitle: "Beauty specialist",
+    title: "Anne",
+    person: { name: "Anne", bold: "Beauty", rest: " specialist" },
     image: "/images/team/anne.jpg",
     blocks: [
       p("Met heel veel passie zorg ik voor de mooiste nagels en ben ik gespecialiseerd in verschillende nagelbehandelingen. Daarnaast kun je ook bij mij terecht voor een ontspannende Japanse Head Spa en Kriebelmassage. Bij Nina Beautyclub voel ik me helemaal op mijn plek en de fijne samenwerking en gedeelde visie met Nina maken dat we samen het beste voor onze klanten neerzetten."),
@@ -146,8 +148,8 @@ export const teamInfo: Info[] = [
   },
   {
     id: "chiara",
-    title: "Hoi, ik ben Chiara",
-    subtitle: "Beauty specialist in opleiding",
+    title: "Chiara",
+    person: { name: "Chiara", bold: "Beauty", rest: " specialist in opleiding" },
     image: "/images/team/salon.jpg",
     blocks: [
       p("Ik heb gekozen voor Nina Beautyclub door de diversiteit aan behandelingen."),
@@ -157,8 +159,8 @@ export const teamInfo: Info[] = [
   },
   {
     id: "denise",
-    title: "Hoi, ik ben Denise",
-    subtitle: "Beauty specialist in opleiding",
+    title: "Denise",
+    person: { name: "Denise", bold: "Beauty specialist", rest: " in opleiding" },
     image: "/images/team/salon.jpg",
     blocks: [
       p("Op dit moment volg ik de opleiding Allround schoonheidsspecialiste niveau 3 en ben ik volop bezig met het ontwikkelen van mijn kennis en vaardigheden binnen de beauty branche."),
@@ -169,8 +171,8 @@ export const teamInfo: Info[] = [
   },
   {
     id: "nikola",
-    title: "Hoi, ik ben Nikola",
-    subtitle: "Receptioniste",
+    title: "Nikola",
+    person: { name: "Nikola", bold: "Receptioniste", rest: "" },
     image: "/images/team/salon.jpg",
     blocks: [
       p("Ik ben werkzaam bij Nina Beautyclub als receptioniste. Je zult mij regelmatig bij de balie tegenkomen, waar ik je met een glimlach ontvang en ervoor zorg dat je bezoek aan onze salon prettig begint."),

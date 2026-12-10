@@ -13,7 +13,7 @@ const right = [
   { href: "/#contact", label: "Contact" },
 ];
 
-const linkCls = "text-[0.95rem] text-white hover:underline underline-offset-4";
+const linkCls = "link-slide text-[0.95rem] text-white";
 
 function Logo({ small = false }: { small?: boolean }) {
   return (
@@ -52,7 +52,7 @@ export function Header() {
             </Link>
           ))}
           <BookLink variant="outline">Afspraak maken</BookLink>
-          <a href={site.phone.href} aria-label={`Bel ${site.phone.label}`} className="hover:opacity-80">
+          <a href={site.phone.href} aria-label={`Bel ${site.phone.label}`} className="transition-transform duration-300 hover:scale-110 hover:-rotate-12">
             <PhoneIcon />
           </a>
         </div>

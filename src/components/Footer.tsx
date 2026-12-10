@@ -19,42 +19,42 @@ export function Footer() {
             {site.address.city}
           </address>
           <p className="mt-3">
-            <a className="hover:underline" href={site.phone.href}>
+            <a className="link-slide" href={site.phone.href}>
               {site.phone.label}
             </a>
             <br />
-            <a className="hover:underline" href={`mailto:${site.email}`}>
+            <a className="link-slide" href={`mailto:${site.email}`}>
               {site.email}
             </a>
           </p>
         </div>
         <div>
-          <p className="font-display text-xl font-light text-white">Diensten</p>
+          <p className="font-display text-xl font-bold text-white">Diensten</p>
           <ul className="mt-3">
             {diensten.map((d) => (
-              <li key={d}>{d}</li>
+              <li key={d} className="w-fit transition-transform duration-300 hover:translate-x-1.5 hover:text-white">{d}</li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="font-display text-xl font-light text-white">Openingstijden</p>
+          <p className="font-display text-xl font-bold text-white">Openingstijden</p>
           <HoursTable className="mt-3" />
         </div>
         <div>
           <p className="font-display text-xl font-light text-white">Volg ons op</p>
           <ul className="mt-3">
             <li>
-              <a className="hover:underline" href={site.social.instagram} rel="noopener">
+              <a className="link-slide" href={site.social.instagram} rel="noopener">
                 Instagram
               </a>
             </li>
             <li>
-              <a className="hover:underline" href={site.social.tiktok} rel="noopener">
+              <a className="link-slide" href={site.social.tiktok} rel="noopener">
                 TikTok
               </a>
             </li>
             <li>
-              <a className="hover:underline" href={site.whatsapp.href} rel="noopener">
+              <a className="link-slide" href={site.whatsapp.href} rel="noopener">
                 WhatsApp
               </a>
             </li>
@@ -64,16 +64,16 @@ export function Footer() {
       <div className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-between gap-2 border-t border-ink/20 px-5 pt-6 text-sm">
         <p>
           Webdesign, SEO &amp; GEO by{" "}
-          <a className="underline hover:no-underline" href="https://skeelup.com" rel="noopener">
+          <a className="link-slide" href="https://skeelup.com" rel="noopener">
             SKEELUP
           </a>
           .
         </p>
         <p className="flex gap-4">
-          <Link className="underline hover:no-underline" href="/algemene-voorwaarden/">
+          <Link className="link-slide" href="/algemene-voorwaarden/">
             Algemene voorwaarden
           </Link>
-          <CookieSettingsButton className="underline hover:no-underline" />
+          <CookieSettingsButton className="link-slide" />
         </p>
       </div>
     </footer>

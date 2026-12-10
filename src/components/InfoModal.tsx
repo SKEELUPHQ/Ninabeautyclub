@@ -70,10 +70,18 @@ export function InfoModal() {
               {info.title}
             </h2>
             {info.subtitle && <p className="mt-2 uppercase tracking-wide text-taupe-deep">{info.subtitle}</p>}
+            {info.person && (
+              <p className="mt-4 text-taupe-deep">
+                Hoi, ik ben <b>{info.person.name}</b>
+                <br />
+                <b>{info.person.bold}</b>
+                {info.person.rest}
+              </p>
+            )}
             <div className="mt-6 space-y-4 text-taupe-deep">
               {info.blocks.map((b, i) =>
                 b.kind === "h" ? (
-                  <h3 key={i} className="!mt-6 font-display text-xl text-taupe-heading">
+                  <h3 key={i} className="!mb-0 !mt-6 font-semibold text-taupe-deep">
                     {b.text}
                   </h3>
                 ) : b.kind === "li" ? (

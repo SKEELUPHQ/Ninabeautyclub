@@ -6,6 +6,7 @@ import { Photo, hasImage } from "@/components/Photo";
 import { categories, tileOrder } from "@/data/prices";
 import { site } from "@/data/site";
 import { team } from "@/data/team";
+import { Reveal } from "@/components/Reveal";
 import { InfoTrigger } from "@/components/InfoTrigger";
 import { treatmentInfo } from "@/data/info";
 
@@ -69,8 +70,9 @@ export default function Home() {
             team
           </h2>
           <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3">
-            {team.map((m) => (
+            {team.map((m, n) => (
               <li key={m.id}>
+                <Reveal delay={(n % 3) * 120}>
                 <InfoTrigger id={m.id} label={`Lees meer over ${m.name}`}>
                   <div className="relative transition-transform duration-500 group-hover:-translate-y-1.5">
                     <Photo src={m.photo} alt={`${m.name}, ${m.role}`} shape="arch" ratio="4/5" placeholder={m.name[0]} sizes="(min-width: 640px) 22vw, 45vw" className="group-hover:[&_img]:scale-105 [&_img]:transition-transform [&_img]:duration-700 group-hover:shadow-xl" />
@@ -82,6 +84,7 @@ export default function Home() {
                     <b>{m.name}</b> {m.role}
                   </p>
                 </InfoTrigger>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -120,7 +123,7 @@ export default function Home() {
             Behandelingen
           </h2>
           <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4">
-            {tiles.map((c) => {
+            {tiles.map((c, n) => {
               const photo = (
                 <>
                   <div className="relative transition-transform duration-500 group-hover:-translate-y-1.5">
@@ -134,11 +137,13 @@ export default function Home() {
               );
               return (
                 <li key={c.id}>
+                  <Reveal delay={(n % 4) * 100}>
                   {hasInfo(c.id) ? (
                     <InfoTrigger id={c.id} label={`Lees meer over ${c.tile}`}>{photo}</InfoTrigger>
                   ) : (
                     <Link href={`/prijslijst/#${c.id}`} className="group block">{photo}</Link>
                   )}
+                  </Reveal>
                 </li>
               );
             })}
