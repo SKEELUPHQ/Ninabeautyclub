@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookLink } from "@/components/BookLink";
-import { HoursTable } from "@/components/HoursTable";
 import { Photo, hasImage } from "@/components/Photo";
 import { categories, tileOrder } from "@/data/prices";
 import { site } from "@/data/site";
@@ -161,7 +160,7 @@ export default function Home() {
       <section id="locatie" className="mx-auto max-w-5xl px-5 pb-24">
         <div id="contact" className="bg-taupe-block text-ink">
           <LocationMap />
-          <div className="grid gap-12 px-8 py-16 md:grid-cols-2 md:px-16">
+          <div className="px-8 py-16 md:px-16">
             <div>
               <h2 className="text-4xl !text-white">Locatie</h2>
               <address className="mt-5 not-italic">
@@ -188,19 +187,15 @@ export default function Home() {
                 Vanwege de centrale ligging van NINA BEAUTYCLUB is de salon ook goed te bereiken via openbaar vervoer. Het station is 11 minuten
                 lopen, verder zijn er verschillende bushaltes op kortere loopafstand binnen bereik.
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
               <a
-                className="mt-6 inline-block bg-white px-7 py-3 text-taupe-deep transition-colors hover:bg-stone"
+                className="inline-block bg-white px-7 py-3 text-taupe-deep transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone hover:shadow-lg"
                 href="https://www.google.com/maps/search/?api=1&query=Touwslagersbaan+9a+6602+AH+Wijchen"
                 rel="noopener"
               >
                 Route plannen
               </a>
-            </div>
-            <div>
-              <h3 className="font-display text-2xl !text-white">Openingstijden</h3>
-              <HoursTable className="mt-4" />
-              <div className="mt-8">
-                <BookLink variant="light">Afspraak maken</BookLink>
+              <BookLink variant="light" className="!px-7 !py-3">Afspraak maken</BookLink>
               </div>
             </div>
           </div>
