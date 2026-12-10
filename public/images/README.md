@@ -1,11 +1,9 @@
 # Foto's
 
-Zet hier de originele foto's van Nina. Zodra een bestand met de juiste naam bestaat, verschijnt hij
-automatisch op de site (tot die tijd staat er een zachte kleurvlak). JPG of WebP, liefst 2000 px breed.
+Foto's zijn op 10 december 2026 uit de WordPress-mediabibliotheek overgenomen en verkleind (max. 1800 px, JPG).
+Vervang een bestand door een scherpere versie met dezelfde naam om hem te updaten.
 
-- `hero.jpg`: grote foto bovenaan de homepage (de salon met de bank)
-- `specialisten.jpg`: foto naast "Onze specialisten staan voor je klaar" (nagels)
-- `verhaal.jpg`: foto in "Ons verhaal"
-- `team/nina.jpg`, `leila.jpg`, `anne.jpg`, `chiara.jpg`, `denise.jpg`, `nikola.jpg`
-- `behandelingen/` met de id van de behandeling: `facials.jpg`, `head-spa.jpg`, `wenkbrauwen.jpg`,
-  `wimpers.jpg`, `nagels.jpg`, `waxen.jpg`, `wimperextensions.jpg`, `kriebelmassage.jpg`
+Laag van resolutie in het origineel (612 px): `specialisten.jpg` en de tegels `nagels`, `wimpers`, `waxen`.
+Vraag Nina om grotere versies als die scherper moeten.
+
+`logo-nina.svg` is het logo (wit). `team/salon.jpg` staat bij Chiara, Denise en Nikola, net als op de oude site.

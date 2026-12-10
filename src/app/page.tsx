@@ -19,7 +19,7 @@ export default function Home() {
         aria-label="Nina Beautyclub salon"
         className="relative h-[82svh] min-h-[520px] overflow-hidden bg-gradient-to-br from-[#cfc2ab] via-[#eae2d3] to-[#b9a98f]"
       >
-        {heroPhoto && <Image src="/images/hero.jpg" alt="De salon van Nina Beautyclub" fill priority sizes="100vw" className="object-cover" />}
+        {heroPhoto && <Image src="/images/hero.jpg" alt="De salon van Nina Beautyclub" fill priority sizes="100vw" className="object-cover object-[center_55%]" />}
         <div className="absolute inset-x-0 -bottom-px h-14 bg-white md:h-20" style={{ borderRadius: "50% 50% 0 0 / 100% 100% 0 0" }} />
       </section>
 
@@ -67,7 +67,7 @@ export default function Home() {
           <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3">
             {team.map((m) => (
               <li key={m.id}>
-                <Photo src={`/images/team/${m.id}.jpg`} alt={`${m.name}, ${m.role}`} shape="arch" ratio="4/5" placeholder={m.name[0]} sizes="(min-width: 640px) 22vw, 45vw" />
+                <Photo src={m.photo} alt={`${m.name}, ${m.role}`} shape="arch" ratio="4/5" placeholder={m.name[0]} sizes="(min-width: 640px) 22vw, 45vw" />
                 <p className="mt-3 text-center text-sm uppercase tracking-wide">
                   <b>{m.name}</b> {m.role}
                 </p>

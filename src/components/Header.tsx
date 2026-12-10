@@ -17,9 +17,9 @@ const linkCls = "text-[0.95rem] text-white hover:underline underline-offset-4";
 
 function Logo({ small = false }: { small?: boolean }) {
   return (
-    <Link href="/" aria-label="Nina Beautyclub, naar de homepage" className="block text-center leading-none text-white">
-      <span className={`block font-display font-light tracking-[0.08em] ${small ? "text-3xl" : "text-[2.7rem]"}`}>NINA</span>
-      <span className={`mt-1 block font-light tracking-[0.45em] ${small ? "text-[0.5rem]" : "text-[0.62rem]"}`}>BEAUTYCLUB</span>
+    <Link href="/" aria-label="Nina Beautyclub, naar de homepage" className="block">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/logo-nina.svg" alt="Nina Beautyclub" width={359} height={144} className={small ? "h-11 w-auto" : "h-[4.2rem] w-auto"} />
     </Link>
   );
 }

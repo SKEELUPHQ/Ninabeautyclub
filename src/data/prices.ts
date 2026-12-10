@@ -3,8 +3,9 @@
  * op 10 december 2026. Duur van behandelingen staat in Salonized en wordt hier niet dubbel bijgehouden.
  * Bedragen zijn tekst, zodat de notatie van Nina (€35,00 of €35,-) niet verandert.
  *
- * Haarbehandelingen (knippen, kleuren) staan bewust NIET in dit bestand: die prijzen kwamen alleen
- * voor in een samenvatting en zijn niet op de live pagina teruggevonden. Pas toevoegen na bevestiging door Nina.
+ * Haarbehandelingen (knippen, kleuren) staan bewust NIET in dit bestand. Op de live site zit wel een
+ * verborgen "Haar"-venster (#haar, geen tegel die ernaar linkt), maar de prijzen daarin lijken niet te kloppen
+ * (bijv. "model föhnen" €35,50 en "pony knippen" €7,50). Pas toevoegen na bevestiging door Nina.
  */
 
 export type Price = {
