@@ -19,7 +19,7 @@ function Logo({ small = false }: { small?: boolean }) {
   return (
     <Link href="/" aria-label="Nina Beautyclub, naar de homepage" className="block">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/logo-nina.svg" alt="Nina Beautyclub" width={359} height={144} className={small ? "h-11 w-auto" : "h-[4.2rem] w-auto"} />
+      <img src="/images/logo-nina.svg" alt="Nina Beautyclub" width={359} height={144} className={small ? "h-11 w-auto" : "header-logo h-[4.2rem] w-auto"} />
     </Link>
   );
 }
@@ -34,9 +34,9 @@ function PhoneIcon() {
 
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[#a09785]/75 text-white backdrop-blur-sm">
+    <header className="site-header fixed inset-x-0 top-0 z-50 bg-[#a09785]/75 text-white backdrop-blur-sm">
       {/* Desktop: logo in het midden, menu links en rechts */}
-      <div className="mx-auto hidden h-24 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-10 px-5 md:grid">
+      <div className="header-row mx-auto hidden h-24 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-10 px-5 md:grid">
         <nav aria-label="Hoofdmenu" className="flex justify-end gap-7">
           {left.map((i) => (
             <Link key={i.href} href={i.href} className={linkCls}>

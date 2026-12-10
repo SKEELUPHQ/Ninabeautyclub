@@ -8,7 +8,7 @@ type Props = {
   className?: string;
 };
 
-const base = "inline-flex items-center justify-center font-normal transition-all duration-300 whitespace-nowrap hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0";
+const base = "btn-shine inline-flex items-center justify-center font-normal transition-all duration-300 whitespace-nowrap hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0";
 
 const variants = {
   /** Witte rand op de taupe balk, zoals op de huidige site. */

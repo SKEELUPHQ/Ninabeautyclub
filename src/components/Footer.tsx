@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/Consent";
 import { HoursTable } from "./HoursTable";
+import { Reveal } from "@/components/Reveal";
 import { site } from "@/data/site";
 
 const diensten = ["Japanese head spa", "Wenkbrauwen", "Lash lift / verven", "Waxen", "Wimperextensions", "Nagels", "Kriebelmassage"];
@@ -25,7 +26,7 @@ export function Footer() {
         <div className="absolute inset-x-[-10%] top-0 h-[400%] rounded-[50%] bg-[#dcdad9]" />
       </div>
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-2 lg:grid-cols-3">
-        <div>
+        <Reveal delay={0}>
           <div
             role="img"
             aria-label="Nina Beautyclub"
@@ -45,8 +46,8 @@ export function Footer() {
               {site.email}
             </a>
           </address>
-        </div>
-        <div>
+        </Reveal>
+        <Reveal delay={120}>
           <p className="font-display text-3xl font-bold text-taupe">Diensten</p>
           <ul className="mt-2">
             {diensten.map((d) => (
@@ -55,8 +56,8 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
-        <div>
+        </Reveal>
+        <Reveal delay={240}>
           <p className="font-display text-3xl font-bold text-taupe">Openingstijden</p>
           <HoursTable className="mt-2 max-w-xs" />
           <p className="mt-8 font-display text-2xl text-taupe">Volg ons op</p>
@@ -76,7 +77,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
       <div className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-between gap-2 px-5 text-sm">
         <p>

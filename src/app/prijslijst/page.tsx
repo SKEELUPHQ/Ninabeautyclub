@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/Reveal";
 import { BookLink } from "@/components/BookLink";
 import { categories, type PriceItem } from "@/data/prices";
 
@@ -11,10 +12,10 @@ export const metadata: Metadata = {
 
 function Item({ item }: { item: PriceItem }) {
   return (
-    <li className="border-b border-taupe/30 py-6 last:border-0">
+    <div className="group/item -mx-4 border-b border-taupe/30 px-4 py-6 transition-all duration-300 last:border-0 hover:bg-stone/60 hover:pl-7">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
         <div className="min-w-0 flex-1">
-          <h3 className="font-display text-xl text-taupe-deep">{item.name}</h3>
+          <h3 className="font-display text-xl text-taupe-deep transition-colors duration-300 group-hover/item:text-ink">{item.name}</h3>
           {item.prices.length > 1 || item.prices[0]?.label ? (
             <ul className="mt-1">
               {item.prices.map((p) => (
@@ -50,7 +51,7 @@ function Item({ item }: { item: PriceItem }) {
           ))}
         </div>
       )}
-    </li>
+    </div>
   );
 }
 
@@ -62,7 +63,7 @@ export default function Prijslijst() {
 
       <nav aria-label="Snel naar" className="mt-8 flex flex-wrap gap-2">
         {categories.map((c) => (
-          <a key={c.id} href={`#${c.id}`} className="border border-taupe px-4 py-1.5 text-sm text-taupe-deep transition-colors hover:bg-taupe-deep hover:text-white">
+          <a key={c.id} href={`#${c.id}`} className="border border-taupe px-4 py-1.5 text-sm text-taupe-deep transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-deep hover:text-white hover:shadow-md">
             {c.title}
           </a>
         ))}
@@ -70,7 +71,7 @@ export default function Prijslijst() {
 
       <div className="mt-14 space-y-16">
         {categories.map((cat) => (
-          <section key={cat.id} id={cat.id} aria-labelledby={`${cat.id}-h`}>
+          <section key={cat.id} id={cat.id} aria-labelledby={`${cat.id}-h`} className="scroll-mt-28">
             <h2 id={`${cat.id}-h`} className="text-3xl sm:text-4xl">
               {cat.title}
             </h2>
@@ -81,11 +82,13 @@ export default function Prijslijst() {
                 ))}
               </div>
             )}
-            <ul className="mt-2">
-              {cat.items.map((item) => (
-                <Item key={item.name} item={item} />
+            <div className="mt-2">
+              {cat.items.map((item, n) => (
+                <Reveal key={item.name} from="left" delay={Math.min(n, 4) * 70}>
+                  <Item item={item} />
+                </Reveal>
               ))}
-            </ul>
+            </div>
             {cat.footnote && <p className="mt-2 text-sm">{cat.footnote}</p>}
           </section>
         ))}

@@ -7,8 +7,22 @@ import { site } from "@/data/site";
 import { team } from "@/data/team";
 import { LocationMap } from "@/components/LocationMap";
 import { Reveal } from "@/components/Reveal";
+import { Parallax } from "@/components/Parallax";
+import { Tilt } from "@/components/Tilt";
 import { InfoTrigger } from "@/components/InfoTrigger";
 import { treatmentInfo } from "@/data/info";
+
+/** Pilletje dat bij hoveren van rechts naar binnen vliegt. Op aanraking staat het er altijd. */
+function ReadMore() {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute bottom-3 right-3 flex translate-x-8 items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-2 text-xs uppercase tracking-wide text-taupe-deep opacity-0 shadow-md transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 max-md:translate-x-0 max-md:opacity-95"
+    >
+      Lees meer <span className="text-base leading-none transition-transform duration-500 group-hover:rotate-90">+</span>
+    </span>
+  );
+}
 
 const hasInfo = (id: string) => treatmentInfo.some((i) => i.id === id);
 
@@ -24,13 +38,17 @@ export default function Home() {
         aria-label="Nina Beautyclub salon"
         className="relative h-[82svh] min-h-[520px] overflow-hidden bg-gradient-to-br from-[#cfc2ab] via-[#eae2d3] to-[#b9a98f]"
       >
-        {heroPhoto && <Image src="/images/hero.jpg" alt="De salon van Nina Beautyclub" fill priority sizes="100vw" className="object-cover object-[center_55%]" />}
+        {heroPhoto && (
+          <Parallax className="absolute inset-x-0 -top-[8%] h-[116%]">
+            <Image src="/images/hero.jpg" alt="De salon van Nina Beautyclub" fill priority sizes="100vw" className="hero-zoom object-cover object-[center_55%]" />
+          </Parallax>
+        )}
         <div className="absolute inset-x-0 -bottom-px h-14 bg-white md:h-20" style={{ borderRadius: "50% 50% 0 0 / 100% 100% 0 0" }} />
       </section>
 
       {/* Welkom */}
-      <section id="over-ons" className="mx-auto max-w-4xl px-5 pb-20 pt-10 text-center">
-        <h1 className="fade-up text-3xl sm:text-[2.5rem]">Welkom in onze comfortabele en luxe salon gevestigd in Wijchen.</h1>
+      <section id="over-ons" className="hero-rise mx-auto max-w-4xl px-5 pb-20 pt-10 text-center">
+        <h1 className="text-3xl sm:text-[2.5rem]">Welkom in onze comfortabele en luxe salon gevestigd in Wijchen.</h1>
         <p className="mx-auto mt-6 max-w-3xl">
           Bij Nina Beautyclub, gevestigd in het centrum van Wijchen, creëren we een plek waar jij je thuis voelt. Met onze behandelingen geven we jouw
           natuurlijke schoonheid een boost. Een plek waar jij je verhaal kwijt kunt of juist even stil kan zijn: jouw behoefte staat voorop.
@@ -44,42 +62,42 @@ export default function Home() {
       {/* Onze specialisten */}
       <section className="mx-auto max-w-5xl px-5">
         <div className="grid overflow-hidden bg-stone md:grid-cols-2">
-          <div className="flex flex-col items-center justify-center px-8 py-14 text-center sm:px-14">
+          <Reveal from="left" className="flex flex-col items-center justify-center px-8 py-14 text-center sm:px-14">
             <h2 className="text-3xl">Onze specialisten staan voor je klaar.</h2>
             <p className="mt-5">
               Welkom in onze comfortabele en luxe salon gevestigd in Wijchen, waar onze specialisten op het totaalgebied van japanese head spa,
               wenkbrauwen, wimpers, beauty, pedicure en manicure voor je klaar staan.
             </p>
             <p className="mt-4">Ervaar ontspanning en luxe tijdens onze behandelingen, bekijk ons aanbod van behandelingen.</p>
-            <Link href="#behandelingen" className="mt-7 bg-taupe-deep px-7 py-3 text-white transition-colors hover:bg-ink">
+            <Link href="#behandelingen" className="btn-shine mt-7 bg-taupe-deep px-7 py-3 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink hover:shadow-lg">
               Behandelingen
             </Link>
-          </div>
-          <div className="min-h-[320px] md:min-h-[460px]">
+          </Reveal>
+          <Reveal from="right" className="min-h-[320px] md:min-h-[460px]">
             <Photo src="/images/specialisten.jpg" alt="Nagelbehandeling bij Nina Beautyclub" shape="rect" ratio="auto" className="h-full !rounded-none md:!rounded-l-[999px]" sizes="(min-width: 768px) 45vw, 100vw" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Ons team */}
       <section id="team" className="mx-auto max-w-6xl px-5 py-24">
         <div className="grid gap-10 lg:grid-cols-[0.5fr_1.5fr]">
-          <h2 className="text-5xl sm:text-6xl">
-            Ons
-            <br />
-            team
-          </h2>
+          <Reveal from="left">
+            <h2 className="text-5xl sm:text-6xl">
+              Ons
+              <br />
+              team
+            </h2>
+          </Reveal>
           <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3">
             {team.map((m, n) => (
               <li key={m.id}>
                 <Reveal delay={(n % 3) * 120}>
                 <InfoTrigger id={m.id} label={`Lees meer over ${m.name}`}>
-                  <div className="relative transition-transform duration-500 group-hover:-translate-y-1.5">
+                  <div className="relative transition-transform duration-500 group-hover:-translate-y-1.5"><Tilt max={6}>
                     <Photo src={m.photo} alt={`${m.name}, ${m.role}`} shape="arch" ratio="4/5" placeholder={m.name[0]} sizes="(min-width: 640px) 22vw, 45vw" className="group-hover:[&_img]:scale-105 [&_img]:transition-transform [&_img]:duration-700 group-hover:shadow-xl" />
-                    <span aria-hidden="true" className="absolute bottom-3 right-3 grid h-10 w-10 translate-y-2 place-items-center rounded-full bg-white/90 text-xl text-taupe-deep opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 max-md:translate-y-0 max-md:opacity-90">
-                      +
-                    </span>
-                  </div>
+                    <ReadMore />
+                  </Tilt></div>
                   <p className="mt-3 text-center text-sm uppercase tracking-wide transition-colors group-hover:text-ink">
                     <b>{m.name}</b> {m.role}
                   </p>
@@ -94,7 +112,7 @@ export default function Home() {
       {/* Ons verhaal */}
       <section id="ons-verhaal" className="mx-auto max-w-5xl px-5">
         <div className="grid items-center gap-10 bg-taupe-block px-8 py-16 text-ink md:grid-cols-[1.2fr_0.8fr] md:px-16">
-          <div>
+          <Reveal from="left">
             <h2 className="text-4xl !text-white">Ons verhaal</h2>
             <div className="mt-5 space-y-4">
               <p>
@@ -109,29 +127,33 @@ export default function Home() {
               </p>
               <p>Wij zijn trots op ons luxueuze concept met laagdrempelige en warme sfeer, precies zoals wij zijn.</p>
             </div>
-          </div>
-          <Photo src="/images/verhaal.jpg" alt="Handen aan het werk bij Nina Beautyclub" shape="oval" ratio="2/3" className="mx-auto max-w-[280px]" sizes="280px" />
+          </Reveal>
+          <Reveal from="zoom">
+            <Tilt>
+              <Photo src="/images/verhaal.jpg" alt="Handen aan het werk bij Nina Beautyclub" shape="oval" ratio="2/3" className="mx-auto max-w-[280px]" sizes="280px" />
+            </Tilt>
+          </Reveal>
         </div>
       </section>
 
       {/* Onze behandelingen */}
       <section id="behandelingen" className="mx-auto max-w-6xl px-5 py-24">
         <div className="grid gap-10 lg:grid-cols-[0.5fr_1.5fr]">
-          <h2 className="text-4xl sm:text-5xl">
-            Onze
-            <br />
-            Behandelingen
-          </h2>
+          <Reveal from="left">
+            <h2 className="text-4xl sm:text-5xl">
+              Onze
+              <br />
+              Behandelingen
+            </h2>
+          </Reveal>
           <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4">
             {tiles.map((c, n) => {
               const photo = (
                 <>
-                  <div className="relative transition-transform duration-500 group-hover:-translate-y-1.5">
+                  <div className="relative transition-transform duration-500 group-hover:-translate-y-1.5"><Tilt max={6}>
                     <Photo src={`/images/behandelingen/${c.id}.jpg`} alt={c.tile} shape="arch" ratio="3/4" placeholder={c.tile[0]} sizes="(min-width: 640px) 16vw, 45vw" className="group-hover:[&_img]:scale-105 [&_img]:transition-transform [&_img]:duration-700 group-hover:shadow-xl" />
-                    <span aria-hidden="true" className="absolute bottom-3 right-3 grid h-10 w-10 translate-y-2 place-items-center rounded-full bg-white/90 text-xl text-taupe-deep opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 max-md:translate-y-0 max-md:opacity-90">
-                      +
-                    </span>
-                  </div>
+                    <ReadMore />
+                  </Tilt></div>
                   <p className="mt-3 text-center text-sm uppercase tracking-wide transition-colors group-hover:text-ink">{c.tile}</p>
                 </>
               );
@@ -161,7 +183,7 @@ export default function Home() {
         <div id="contact" className="bg-taupe-block text-ink">
           <LocationMap />
           <div className="px-8 py-16 md:px-16">
-            <div>
+            <Reveal from="left">
               <h2 className="text-4xl !text-white">Locatie</h2>
               <address className="mt-5 not-italic">
                 {site.address.street}
@@ -197,7 +219,7 @@ export default function Home() {
               </a>
               <BookLink variant="light" className="!px-7 !py-3">Afspraak maken</BookLink>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

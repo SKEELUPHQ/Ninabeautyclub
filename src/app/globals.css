@@ -148,3 +148,87 @@ details.menu > summary::-webkit-details-marker {
   font-weight: 600;
   text-shadow: 0 0 14px rgb(210 148 20 / 0.55);
 }
+
+/* Richtingen voor Reveal: invliegen van links, van rechts of inzoomen. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"][data-from="left"] {
+    transform: translateX(-70px);
+  }
+  [data-reveal="pending"][data-from="right"] {
+    transform: translateX(70px);
+  }
+  [data-reveal="pending"][data-from="zoom"] {
+    transform: scale(0.88) rotate(-2deg);
+  }
+  .hero-zoom {
+    animation: hero-zoom 20s ease-out both;
+  }
+  .hero-rise > * {
+    animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-rise > *:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .hero-rise > *:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .hero-rise > *:nth-child(4) {
+    animation-delay: 0.45s;
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* Glans die over een knop veegt bij hoveren. */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  left: 130%;
+}
+
+/* Header krimpt als je scrolt. */
+html[data-scrolled="true"] .site-header {
+  background-color: rgb(160 151 133 / 0.92);
+  box-shadow: 0 6px 24px -12px rgb(0 0 0 / 0.35);
+}
+.site-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.header-row {
+  transition: height 0.3s ease;
+}
+.header-logo {
+  transition: height 0.3s ease;
+}
+html[data-scrolled="true"] .header-row {
+  height: 4.5rem;
+}
+html[data-scrolled="true"] .header-logo {
+  height: 3rem;
+}
