@@ -80,8 +80,19 @@ export function Footer() {
       </div>
       <div className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-between gap-2 px-5 text-sm">
         <p>
-          Webdesign, SEO &amp; GEO by{" "}
-          <a className="link-slide" href="https://skeelup.com" rel="noopener">
+          <a className="link-slide link-gold" href="https://skeelup.com/nl/website-laten-maken/wijchen" rel="noopener">
+            Webdesign
+          </a>
+          ,{" "}
+          <a className="link-slide link-gold" href="https://skeelup.com/nl/seo" rel="noopener">
+            SEO
+          </a>{" "}
+          &amp;{" "}
+          <a className="link-slide link-gold" href="https://skeelup.com/nl/geo-optimalisatie" rel="noopener">
+            GEO
+          </a>{" "}
+          by{" "}
+          <a className="link-slide link-gold" href="https://skeelup.com/nl" rel="noopener">
             SKEELUP
           </a>
           .

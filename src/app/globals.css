@@ -137,3 +137,14 @@ details.menu > summary::-webkit-details-marker {
     transition: opacity 0.7s ease-out var(--reveal-delay, 0ms), transform 0.7s ease-out var(--reveal-delay, 0ms);
   }
 }
+
+/* Credit-links van SKEELUP in de footer: bij hoveren vet en goud (#d29414, het goud van skeelup.com) met een zachte gloed. */
+.link-gold {
+  transition: color 0.25s ease, text-shadow 0.25s ease, font-weight 0.25s ease;
+}
+.link-gold:hover,
+.link-gold:focus-visible {
+  color: #d29414;
+  font-weight: 600;
+  text-shadow: 0 0 14px rgb(210 148 20 / 0.55);
+}
