@@ -74,7 +74,7 @@ export default function Home() {
             </Link>
           </Reveal>
           <Reveal from="right" className="min-h-[320px] md:min-h-[460px]">
-            <Photo src="/images/specialisten.jpg" alt="Nagelbehandeling bij Nina Beautyclub" shape="rect" ratio="auto" className="h-full !rounded-none md:!rounded-l-[999px]" sizes="(min-width: 768px) 45vw, 100vw" />
+            <Photo src="/images/specialisten-sfeer.jpg" alt="Twee stralende vrouwen, klaar voor een beautybehandeling bij Nina Beautyclub" shape="rect" ratio="auto" position="62% 40%" className="h-full !rounded-none md:!rounded-l-[999px]" sizes="(min-width: 768px) 50vw, 100vw" />
           </Reveal>
         </div>
       </section>

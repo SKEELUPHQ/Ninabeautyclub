@@ -46,10 +46,10 @@ export function InfoModal() {
       onClick={(e) => {
         if (e.target === ref.current) close();
       }}
-      className="info-dialog m-auto max-h-[100svh] w-screen max-w-none overflow-y-auto bg-white p-0 backdrop:bg-ink/60 sm:max-h-[90svh] sm:w-[min(920px,94vw)]"
+      className="info-dialog m-auto max-h-[100svh] w-screen max-w-none overflow-y-auto bg-white p-0 backdrop:bg-ink/60 sm:max-h-[90svh] sm:w-[min(760px,94vw)]"
     >
       {info && (
-        <div className="relative grid md:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative flex flex-col gap-6 p-7 pt-16 sm:p-10 sm:pt-12 md:flex-row md:items-start md:gap-9">
           <button
             type="button"
             onClick={close}
@@ -61,11 +61,11 @@ export function InfoModal() {
             </svg>
           </button>
           {info.image && (
-            <div className="relative min-h-72 bg-stone md:min-h-[520px]">
-              <Image key={info.image} src={info.image} alt="" fill sizes="(min-width: 768px) 420px, 100vw" className="object-cover" />
+            <div className="relative mx-auto aspect-[4/5] w-44 shrink-0 overflow-hidden rounded-t-[999px] bg-stone md:mx-0 md:w-52">
+              <Image key={info.image} src={info.image} alt="" fill sizes="208px" className="object-cover" />
             </div>
           )}
-          <div className="flex flex-col justify-center p-7 sm:p-10">
+          <div className="min-w-0 flex-1">
             <h2 id="info-title" className="text-3xl sm:text-4xl">
               {info.title}
             </h2>
@@ -78,10 +78,10 @@ export function InfoModal() {
                 {info.person.rest}
               </p>
             )}
-            <div className="mt-6 space-y-4 text-taupe-deep">
+            <div className="mt-5 space-y-3 text-[0.95rem] leading-relaxed text-taupe-deep">
               {info.blocks.map((b, i) =>
                 b.kind === "h" ? (
-                  <h3 key={i} className="!mb-0 !mt-6 font-semibold text-taupe-deep">
+                  <h3 key={i} className="!mb-0 !mt-5 font-sans text-base font-semibold text-taupe-deep">
                     {b.text}
                   </h3>
                 ) : b.kind === "li" ? (
