@@ -231,7 +231,7 @@ export default function Home() {
                 Er is ruim voldoende gratis parkeergelegenheid, denk je echter wel aan de blauwe kaart, mocht je deze niet hebben, dan ligt er een
                 bruikleen kaart bij ons voor u klaar!
               </p>
-              <p className="mt-4 text-white">
+              <p className="text-white">
                 Vanwege de centrale ligging van NINA BEAUTYCLUB is de salon ook goed te bereiken via openbaar vervoer. Het station is 11 minuten
                 lopen, verder zijn er verschillende bushaltes op kortere loopafstand binnen bereik.
               </p>
