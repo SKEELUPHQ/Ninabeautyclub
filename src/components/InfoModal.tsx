@@ -85,7 +85,7 @@ export function InfoModal() {
                     {b.text}
                   </h3>
                 ) : b.kind === "li" ? (
-                  <p key={i} className="!mt-2 flex gap-3">
+                  <p key={i} className="!mt-0 flex gap-1 leading-snug">
                     <span aria-hidden="true">–</span>
                     <span>{b.text}</span>
                   </p>
