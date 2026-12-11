@@ -61,22 +61,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Onze specialisten */}
+      {/* Onze specialisten: grijs tekstvlak links, foto rechts met afgeronde rand, zoals op de huidige site */}
       <section className="mx-auto max-w-5xl px-5">
-        <div className="grid overflow-hidden bg-stone md:grid-cols-2">
-          <Reveal from="left" className="flex flex-col items-center justify-center px-8 py-14 text-center sm:px-14">
-            <h2 className="text-3xl">Onze specialisten staan voor je klaar.</h2>
-            <p className="mt-5">
+        <div className="grid md:grid-cols-2">
+          <Reveal from="left" className="flex flex-col items-center justify-center bg-[#dcdad9] px-8 py-8 text-center sm:px-10">
+            <h2 className="text-[1.7rem] leading-tight">Onze specialisten staan voor je klaar.</h2>
+            <p className="mt-3 text-[0.88rem]">
               Welkom in onze comfortabele en luxe salon gevestigd in Wijchen, waar onze specialisten op het totaalgebied van japanese head spa,
               wenkbrauwen, wimpers, beauty, pedicure en manicure voor je klaar staan.
             </p>
-            <p className="mt-4">Ervaar ontspanning en luxe tijdens onze behandelingen, bekijk ons aanbod van behandelingen.</p>
-            <Link href="#behandelingen" className="btn-shine mt-7 bg-taupe-deep px-7 py-3 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink hover:shadow-lg">
+            <p className="mt-2 text-[0.88rem]">Ervaar ontspanning en luxe tijdens onze behandelingen, bekijk ons aanbod van behandelingen.</p>
+            <Link href="#behandelingen" className="btn-shine mt-5 bg-taupe-deep px-7 py-2.5 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink hover:shadow-lg">
               Behandelingen
             </Link>
           </Reveal>
-          <Reveal from="right" className="min-h-[320px] md:min-h-[460px]">
-            <Photo src="/images/specialisten-sfeer.jpg" alt="Twee stralende vrouwen, klaar voor een beautybehandeling bij Nina Beautyclub" shape="rect" ratio="auto" position="62% 40%" className="h-full !rounded-none md:!rounded-l-[999px]" sizes="(min-width: 768px) 50vw, 100vw" />
+          <Reveal from="right" className="min-h-[240px]">
+            <Photo src="/images/specialisten.jpg" alt="Nagelbehandeling bij Nina Beautyclub" shape="pill-right" ratio="auto" className="h-full max-md:!rounded-none" sizes="(min-width: 768px) 492px, 100vw" />
           </Reveal>
         </div>
       </section>
