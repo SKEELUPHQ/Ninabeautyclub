@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
 import { BookingModal } from "@/components/BookingModal";
+import { FloatingBook } from "@/components/FloatingBook";
 import { ScrollEffects } from "@/components/ScrollEffects";
 import { InfoModal } from "@/components/InfoModal";
 import { CookieBanner } from "@/components/Consent";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MobileBar />
         <BookingModal />
         <ScrollEffects />
+        <FloatingBook />
         <InfoModal />
         <CookieBanner />
         <script

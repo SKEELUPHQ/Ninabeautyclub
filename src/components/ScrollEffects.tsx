@@ -43,7 +43,7 @@ export function ScrollEffects() {
         type="button"
         aria-label="Terug naar boven"
         onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-        className={`fixed bottom-24 right-4 z-30 grid h-11 w-11 place-items-center rounded-full bg-taupe-deep text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-ink md:bottom-6 md:right-6 ${
+        className={`fixed bottom-24 right-4 z-30 grid h-11 w-11 place-items-center rounded-full bg-taupe-deep text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-ink md:bottom-24 md:right-8 ${
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
