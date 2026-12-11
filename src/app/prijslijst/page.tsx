@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
+import { breadcrumb } from "@/lib/seo";
 import { BookLink } from "@/components/BookLink";
 import { categories, type PriceItem } from "@/data/prices";
 
@@ -58,6 +59,7 @@ function Item({ item }: { item: PriceItem }) {
 export default function Prijslijst() {
   return (
     <div className="mx-auto max-w-4xl px-5 pb-28 pt-32 md:pt-40">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb("Prijslijst", "/prijslijst/")) }} />
       <h1 className="text-4xl sm:text-5xl">Prijslijst Nina Beautyclub</h1>
       <p className="mt-4">Kies een behandeling en boek direct online. Een tijd kies je bij het boeken.</p>
 

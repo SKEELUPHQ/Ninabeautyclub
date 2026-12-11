@@ -7,7 +7,8 @@ import { BookingModal } from "@/components/BookingModal";
 import { ScrollEffects } from "@/components/ScrollEffects";
 import { InfoModal } from "@/components/InfoModal";
 import { CookieBanner } from "@/components/Consent";
-import { hours, site } from "@/data/site";
+import { site } from "@/data/site";
+import { siteGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -22,34 +23,17 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     siteName: site.name,
     url: site.url,
+    title: "Nina Beautyclub | Beauty en Wellness salon in Wijchen",
+    description: "Laat je verwennen bij Nina Beautyclub in Wijchen waar jouw behoefte voorop staat. Boost jouw natuurlijke schoonheid!",
+    images: [{ url: "/images/hero.jpg", width: 1800, height: 1200, alt: "De salon van Nina Beautyclub in Wijchen" }],
   },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   alternates: { canonical: "./" },
 };
 
 export const viewport: Viewport = {
   themeColor: "#a09785",
-};
-
-const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BeautySalon",
-  name: site.name,
-  url: site.url,
-  telephone: "+31680227536",
-  email: site.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    postalCode: site.address.postalCode,
-    addressLocality: site.address.city,
-    addressCountry: "NL",
-  },
-  openingHoursSpecification: hours.flatMap((h, i) =>
-    h.open ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: dayNames[i], opens: h.open[0], closes: h.open[1] }] : [],
-  ),
-  sameAs: [site.social.instagram, site.social.tiktok],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -72,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CookieBanner />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph()) }}
         />
       </body>
     </html>

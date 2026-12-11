@@ -11,6 +11,8 @@ import { Parallax } from "@/components/Parallax";
 import { Tilt } from "@/components/Tilt";
 import { InfoTrigger } from "@/components/InfoTrigger";
 import { treatmentInfo } from "@/data/info";
+import { faq } from "@/data/faq";
+import { faqGraph } from "@/lib/seo";
 
 /** Pilletje dat bij hoveren van rechts naar binnen vliegt. Op aanraking staat het er altijd. */
 function ReadMore() {
@@ -176,6 +178,27 @@ export default function Home() {
             Bekijk de prijslijst
           </Link>
         </p>
+      </section>
+
+      {/* Veelgestelde vragen: zichtbaar voor bezoekers, en als FAQPage-gegevens voor zoekmachines en AI */}
+      <section id="vragen" className="mx-auto max-w-3xl px-5 pb-24">
+        <Reveal from="left">
+          <h2 className="text-4xl sm:text-5xl">Veelgestelde vragen</h2>
+        </Reveal>
+        <div className="mt-8 divide-y divide-taupe/30 border-y border-taupe/30">
+          {faq.map((f) => (
+            <details key={f.q} name="faq" className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg text-taupe-deep transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span aria-hidden="true" className="text-2xl leading-none transition-transform duration-300 group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 max-w-2xl">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqGraph()) }} />
       </section>
 
       {/* Locatie en contact */}
