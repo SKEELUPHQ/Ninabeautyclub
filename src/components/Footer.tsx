@@ -30,7 +30,7 @@ export function Footer() {
           <div
             role="img"
             aria-label="Nina Beautyclub"
-            className="h-[4.2rem] w-44 bg-taupe"
+            className="h-[4.2rem] w-44 bg-white"
             style={{ WebkitMask: "url(/images/logo-nina.svg) left center / contain no-repeat", mask: "url(/images/logo-nina.svg) left center / contain no-repeat" }}
           />
           <address className="mt-5 not-italic leading-relaxed">
