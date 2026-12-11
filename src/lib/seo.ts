@@ -2,7 +2,7 @@ import { BOOKING_URL, hours, hoursMondayFirst, site } from "@/data/site";
 import { categories } from "@/data/prices";
 import { team } from "@/data/team";
 import { treatmentInfo, teamInfo } from "@/data/info";
-import { faq } from "@/data/faq";
+import { faq, SHOW_FAQ } from "@/data/faq";
 
 const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -142,8 +142,8 @@ export function llmsFullTxt() {
       return `### ${c.title}\n${uitleg}\n${regels}`;
     })
     .join("\n\n");
-  const teamTxt = teamInfo.map((t) => `- ${t.person?.name ?? t.title}: ${t.subtitle ?? ""}`).join("\n");
-  const vragen = faq.map((f) => `**${f.q}**\n${f.a}`).join("\n\n");
+  const teamTxt = teamInfo.map((t) => `- ${t.person?.name ?? t.title}: ${t.person ? `${t.person.bold}${t.person.rest}`.trim() : (t.subtitle ?? "")}`).join("\n");
+  const vragen = !SHOW_FAQ ? "" : faq.map((f) => `**${f.q}**\n${f.a}`).join("\n\n");
   return `${llmsTxt()}
 ## Behandelingen en prijzen
 Duur van behandelingen en beschikbare tijden staan bij het online boeken.
@@ -153,7 +153,5 @@ ${prijzen}
 ## Team
 ${teamTxt}
 
-## Veelgestelde vragen
-${vragen}
-`;
+${vragen ? `\n## Veelgestelde vragen\n${vragen}\n` : ""}`;
 }

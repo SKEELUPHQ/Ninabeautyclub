@@ -11,7 +11,7 @@ import { Parallax } from "@/components/Parallax";
 import { Tilt } from "@/components/Tilt";
 import { InfoTrigger } from "@/components/InfoTrigger";
 import { treatmentInfo } from "@/data/info";
-import { faq } from "@/data/faq";
+import { faq, SHOW_FAQ } from "@/data/faq";
 import { faqGraph } from "@/lib/seo";
 
 /** Pilletje dat bij hoveren van rechts naar binnen vliegt. Op aanraking staat het er altijd. */
@@ -180,6 +180,8 @@ export default function Home() {
         </p>
       </section>
 
+      {SHOW_FAQ && (
+        <>
       {/* Veelgestelde vragen: zichtbaar voor bezoekers, en als FAQPage-gegevens voor zoekmachines en AI */}
       <section id="vragen" className="mx-auto max-w-3xl px-5 pb-24">
         <Reveal from="left">
@@ -200,6 +202,8 @@ export default function Home() {
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqGraph()) }} />
       </section>
+        </>
+      )}
 
       {/* Locatie en contact */}
       <section id="locatie" className="mx-auto max-w-5xl px-5 pb-24">

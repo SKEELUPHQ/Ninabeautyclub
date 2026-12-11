@@ -11,6 +11,9 @@ const deluxe = priceOf("head-spa", "Deluxe");
 
 const uren = hoursMondayFirst.map((h) => `${h.day.toLowerCase()} ${h.open ? `${h.open[0]} tot ${h.open[1]}` : "gesloten"}`).join(", ");
 
+/** Zet op true om het FAQ-blok op de homepage, de FAQ-schemagegevens en de FAQ in llms-full.txt weer te tonen. */
+export const SHOW_FAQ = false;
+
 export const faq: { q: string; a: string }[] = [
   {
     q: "Waar is Nina Beautyclub?",
